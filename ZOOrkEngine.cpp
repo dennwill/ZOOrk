@@ -39,6 +39,25 @@ void ZOOrkEngine::run() {
         } else {
             std::cout << "I don't understand that command.\n";
         }
+
+        checkWinCondition();
+    }
+}
+
+void ZOOrkEngine::checkWinCondition() {
+    if (gameOver) {
+        return;
+    }
+
+    bool atExit = player->getCurrentRoom()->getName() == "forest-clearing";
+    bool hasCrown = player->getItem("golden crown") != nullptr;
+
+    if (atExit && hasCrown) {
+        std::cout << "\nYou emerge from the gatehouse into the sunlit clearing, the golden\n"
+                     "crown of the Sunken Keep clutched tight. The forest seems to exhale\n"
+                     "around you. The treasure is yours, and you have lived to carry it home.\n\n"
+                     "*** You have won! ***\n";
+        gameOver = true;
     }
 }
 

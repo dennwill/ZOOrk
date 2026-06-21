@@ -35,6 +35,8 @@ private:
 
     void handleQuitCommand(std::vector<std::string>);
 
+    void checkWinCondition();
+
     static std::vector<std::string> tokenizeString(const std::string&);
 
     static std::string joinArguments(const std::vector<std::string>&);
